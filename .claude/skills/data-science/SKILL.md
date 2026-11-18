@@ -154,7 +154,14 @@ Oltre alle note per lezione, il vault ha le note **per argomento** in `Argomenti
 1. Leggi le proprietà `lezioni` e `argomenti` delle note in `Argomenti/` e scegli l'argomento a cui appartiene la nuova lezione. Una lezione può toccare **due argomenti** (es. la fine di un tema e l'inizio del successivo): in quel caso aggiorna entrambi, ognuno con la sua parte.
 2. **Integra** i contenuti nuovi nella nota per argomento, nel punto logico giusto e non in coda: aggiungi sezioni o righe di tabella, unisci ciò che si ripete, aggiorna l'introduzione e il riepilogo se cambia il quadro. Aggiungi la lezione alla proprietà `lezioni` e alla sezione finale "Lezioni di riferimento".
 3. Se la lezione apre un **argomento nuovo** che non rientra in nessuno esistente, crea `Argomenti/<N+1>. <Titolo>.md` con lo stesso schema delle altre: proprietà `tipo: argomento`, `lezioni`, `argomenti`, `tags`; paragrafo introduttivo che spiega il filo logico; sezioni `##` separate da `---`; `## Riepilogo` con `[!summary]`; `## Lezioni di riferimento`.
-4. Stile: come le note per lezione (callout, tabelle, grassetti), ma più **discorsivo**: ogni sezione si apre con una o due frasi che la collegano alla precedente. Niente riferimenti alla singola lezione nel testo ("oggi il prof…"): gli aneddoti diventano esempi.
+4. Stile: le note per argomento devono **spiegare**, come fa il prof a lezione, non elencare. Sono pensate per chi studia da zero:
+   - l'introduzione parte da una **situazione concreta** (un comune, un supermercato, un cittadino) e spiega quale problema risolve l'argomento; lo stesso esempio torna nelle sezioni;
+   - ogni concetto si spiega **prima a parole semplici** (perché esiste, a cosa serve) e solo dopo arriva il termine tecnico in grassetto e la `definition`;
+   - ogni sigla va sciolta e spiegata la prima volta; niente elenchi di parole chiave senza frasi;
+   - frasi complete, paragrafi brevi, transizioni tra le sezioni ("Abbiamo visto che... ora..."); analogie quotidiane dove aiutano (callout `tip` "In parole semplici");
+   - le tabelle servono per **confrontare** e vanno precedute da una spiegazione in prosa, non la sostituiscono;
+   - gli aneddoti e gli esempi del prof diventano callout `example`; niente riferimenti alla singola lezione ("oggi il prof…") salvo per citarne un esempio;
+   - non togliere contenuti: articoli, numeri, sigle e sanzioni restano tutti, ma spiegati.
 5. Rigenera il PDF: `python3 -I .claude/skills/data-science/scripts/md_to_pdf.py "Argomenti/<nota>.md"` → va in `PDF per argomento/`, con indice automatico. Controllalo come al passo 7.
 
 ## 9. Aggiornare i materiali di studio
