@@ -1,0 +1,155 @@
+---
+name: data-science
+description: Trasforma la trascrizione integrale di una lezione (o gli appunti presi a lezione) del corso "Data Science e Diritto" in una nota Obsidian completa, abbinandola al materiale del prof in Materiale/, poi fa commit e push su main. Usare quando l'utente scrive /data-science seguito da trascrizione, appunti o percorso di un file.
+argument-hint: <trascrizione o appunti della lezione, oppure percorso di un file .txt/.md>
+allowed-tools: Read, Write, Edit, Glob, Grep, Bash(python3:*), Bash(git:*), Bash(ls:*), Bash(date:*), Bash(wc:*)
+---
+
+# /data-science: dalla lezione alla nota Obsidian
+
+Input dell'utente:
+
+<input>
+$ARGUMENTS
+</input>
+
+Lavora **in autonomia dall'inizio alla fine, senza fare domande**: ogni dubbio (numero della lezione, titolo, data, materiale da abbinare) si risolve con il criterio più ragionevole descritto qui sotto. Alla fine la nota è scritta, committata e pushata su `main`. Tutto il testo della nota è **in italiano**.
+
+Se l'input è vuoto, rispondi solo con `Uso: /data-science <trascrizione o appunti>` e fermati.
+
+---
+
+## 1. Leggere l'input
+
+- Se l'input è (o contiene soltanto) il percorso di un file esistente, leggi quel file e usalo come input.
+- Capisci di che tipo è:
+  - **Trascrizione**: parlato continuo, ripetizioni, intercalari ("allora", "diciamo", "ok?"), domande degli studenti, errori del riconoscimento vocale (sigle e termini tecnici storpiati, es. "Adup" = Hadoop, "gdpr" scritto male, numeri di articoli sbagliati).
+  - **Appunti**: frasi spezzate, elenchi, abbreviazioni ("x", "cmq", "->"), lacune. Vanno **espansi e completati** usando il materiale del prof, senza inventare concetti che non stanno né negli appunti né nel materiale.
+- Cerca nel testo eventuali **date** ("oggi 18 novembre", "lezione di lunedì") e **riferimenti alla lezione precedente** ("la volta scorsa abbiamo visto...").
+
+## 2. Ricognizione del vault
+
+Esegui dalla radice del repository:
+
+```bash
+ls *.md
+```
+
+- Le note si chiamano `N. Titolo DD-MM-YYYY.md` (es. `15. Cloud 2 - Migrazione e Virtualizzazione 16-11-2026.md`). Le immagini stanno in `Allegati/`, il materiale del prof in `Materiale/`.
+- **Numero della lezione** = numero più alto esistente + 1. Eccezione: se una nota con la **stessa data** e lo stesso argomento esiste già, la lezione è la stessa → **integra quella nota** (Edit) invece di crearne una nuova.
+- Se l'argomento continua quello di una lezione precedente, usa il titolo con il progressivo, come già fatto nel vault (`Open Data` → `Open Data 2`, `Cloud` → `Cloud 2 - Sottotitolo`).
+- Leggi **la nota più recente** e **le note sullo stesso argomento** per: riprendere lo stile, non ripetere ciò che è già spiegato (rimanda con un wikilink), collegare la nuova nota alle precedenti.
+
+## 3. Abbinare il materiale del prof
+
+```bash
+python3 -I .claude/skills/data-science/scripts/estrai_materiale.py --indice Materiale
+```
+
+Restituisce, per ogni file (docx, pptx, pdf, ...), il numero di parole e le prime righe/sommario. Poi:
+
+1. Estrai dall'input 10-20 **parole chiave distintive** (sigle, nomi di norme, articoli, tecnologie, autori).
+2. Confrontale con l'indice e scegli il file (o i file) che coprono la lezione. Una lezione può corrispondere a **una parte** di una dispensa lunga (es. `IA.docx`, `cad.docx`): in quel caso usa solo le sezioni pertinenti. Un file può servire a più lezioni.
+3. Leggi per intero i file scelti:
+   ```bash
+   python3 -I .claude/skills/data-science/scripts/estrai_materiale.py "Materiale/<file>"
+   ```
+   Per dispense molto lunghe, usa `Grep` sul testo estratto o leggi solo le sezioni del sommario che corrispondono alla lezione. Se un PDF non si estrae bene (slide scansionate), aprilo con il tool `Read`.
+4. Se **nessun** file è pertinente, procedi solo con l'input: non è un errore, alcune lezioni non hanno materiale.
+
+## 4. Interpretare la lezione
+
+La **lezione (trascrizione o appunti) decide struttura e contenuti**: è ciò che il prof ha detto e su cui interrogherà. Il materiale serve a:
+
+- **correggere** termini, sigle, nomi, numeri di articoli e date storpiati dalla trascrizione;
+- **completare** definizioni dette a metà o appunti lacunosi;
+- aggiungere, **in modo distinguibile**, concetti presenti nella dispensa ma non spiegati a lezione → in un callout chiuso `> [!abstract]- Dalla dispensa` alla fine della sezione pertinente.
+
+Regole di interpretazione:
+
+- **Elimina** il rumore: intercalari, ripetizioni, appello, pause, problemi tecnici, battute.
+- **Riordina** per argomento: se il prof torna su un concetto più tardi, unisci tutto nella stessa sezione.
+- Gli **esempi pratici** e gli aneddoti del prof sono preziosi (spesso sono le domande d'esame): tienili, in `> [!example]`.
+- Quello che il prof sottolinea ("questo è importante", "all'esame lo chiedo", "attenzione a non confondere") → `> [!important]` o `> [!warning]`.
+- Domande degli studenti con risposta utile → `> [!question]- Domanda: ...` (chiuso) con la risposta dentro.
+- Informazioni organizzative (date d'esame, consegne, modalità d'esame, cambi d'orario) → un unico `> [!todo] Info sul corso` in **cima** alla nota, subito dopo le proprietà.
+- Non inventare: se un passaggio della trascrizione è incomprensibile e il materiale non aiuta, ometterlo è meglio che indovinarlo.
+- Riferimenti normativi sempre in forma completa la prima volta (es. **Regolamento UE 2016/679 (GDPR)**, **D.lgs. 82/2005 (CAD), art. 20**).
+
+## 5. Scrivere la nota
+
+Leggi la guida di formattazione **prima di scrivere**: [obsidian-formattazione.md](obsidian-formattazione.md) (stesso folder di questa skill). Contiene tutti i callout di Obsidian, quando usarli, e lo stile del vault.
+
+Struttura della nota:
+
+```markdown
+---
+lezione: 16
+data: 2026-11-18
+argomenti:
+  - cloud
+  - virtualizzazione
+materiale:
+  - "[[Materiale/opendata.docx]]"
+tags:
+  - data-science-e-diritto
+---
+
+> [!todo] Info sul corso          ← solo se ci sono informazioni organizzative
+
+>[!definition] Concetto chiave -> definizione in una riga   ← apertura tipica del vault
+
+## Primo argomento
+...
+
+---
+
+## Secondo argomento
+...
+
+---
+
+## Riepilogo
+> [!summary]
+> 5-10 punti che riassumono la lezione, utili per il ripasso
+
+## Collegamenti
+- Lezione precedente: [[15. Cloud 2 - Migrazione e Virtualizzazione 16-11-2026|Cloud 2]]
+- Vedi anche: [[13. Open Data 09-11-2026|Open Data]]
+```
+
+- Nome del file: `N. Titolo DD-MM-YYYY.md`. Data = data della lezione se ricavabile dall'input, altrimenti la data di oggi (`date +%d-%m-%Y`).
+- Niente titolo `# H1` nel corpo (Obsidian mostra già il nome del file): si parte con `##`.
+- `materiale:` elenca i file abbinati (lista vuota `[]` se nessuno).
+- `argomenti:` 3-6 parole chiave minuscole, con il trattino al posto degli spazi.
+- Una nota completa di una lezione da 2 ore occupa tipicamente 150-400 righe: **completa ma non prolissa**, è materiale di studio.
+
+## 6. Controllo finale
+
+Prima del commit rileggi la nota e verifica:
+
+- ogni riga dentro un callout inizia con `>` (anche le righe vuote interne: `>`), e i callout annidati usano `> >`;
+- le tabelle hanno la riga di separazione `| --- |` e lo stesso numero di colonne in ogni riga;
+- i wikilink puntano a note che esistono davvero (nome esatto del file senza `.md`);
+- i blocchi `mermaid` hanno sintassi valida (etichette con caratteri speciali tra virgolette);
+- non sono rimasti intercalari, segnaposto o frasi della trascrizione copiate di peso.
+
+## 7. Commit e push
+
+```bash
+git add "<nome nota>.md"
+git commit -m "Aggiunge gli appunti della lezione N su <argomento>"
+git push origin main
+```
+
+- Messaggio di commit in italiano, sullo stile dei precedenti (`Aggiunge gli appunti della lezione 15 su migrazione al cloud e virtualizzazione`; se hai integrato una nota esistente: `Integra gli appunti della lezione N su ...`). Aggiungi le righe di attribuzione richieste dall'ambiente, se presenti.
+- Aggiungi **solo** la nota creata o modificata, non altri file.
+- Se il push viene rifiutato perché il remoto è avanti: `git pull --rebase origin main` e ripeti il push. Non usare mai `--force`.
+
+## 8. Risposta finale all'utente
+
+Breve, in italiano:
+- nome della nota creata (come link markdown) e numero di righe;
+- materiale abbinato e perché (una riga), oppure "nessun materiale pertinente";
+- correzioni importanti fatte alla trascrizione (es. termini storpiati), se ce ne sono;
+- hash del commit e conferma del push.
