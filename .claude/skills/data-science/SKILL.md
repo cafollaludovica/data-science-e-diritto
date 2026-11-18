@@ -69,7 +69,8 @@ Regole di interpretazione:
 
 - **Elimina** il rumore: intercalari, ripetizioni, appello, pause, problemi tecnici, battute.
 - **Riordina** per argomento: se il prof torna su un concetto più tardi, unisci tutto nella stessa sezione.
-- Gli **esempi pratici** e gli aneddoti del prof sono preziosi (spesso sono le domande d'esame): tienili, in `> [!example]`.
+- **Conserva le spiegazioni**, non solo le conclusioni: il prof spiega il *perché* delle cose (perché esiste una regola, cosa succede senza, a cosa serve). Quel ragionamento è ciò che fa capire e va riportato in prosa, non ridotto a una parola chiave.
+- Gli **esempi pratici** e gli aneddoti del prof sono preziosi (spesso sono le domande d'esame): tienili per intero, con la loro morale, in `> [!example]`.
 - Quello che il prof sottolinea ("questo è importante", "all'esame lo chiedo", "attenzione a non confondere") → `> [!important]` o `> [!warning]`.
 - Domande degli studenti con risposta utile → `> [!question]- Domanda: ...` (chiuso) con la risposta dentro.
 - Informazioni organizzative (date d'esame, consegne, modalità d'esame, cambi d'orario) → un unico `> [!todo] Info sul corso` in **cima** alla nota, subito dopo le proprietà.
@@ -79,6 +80,9 @@ Regole di interpretazione:
 ## 5. Scrivere la nota
 
 Leggi la guida di formattazione **prima di scrivere**: [obsidian-formattazione.md](obsidian-formattazione.md) (stesso folder di questa skill). Contiene tutti i callout di Obsidian, quando usarli, e lo stile del vault.
+
+> [!important] Lo stile: spiegare come il prof
+> La nota deve far **capire** l'argomento a chi non era a lezione, non solo ricordarlo a chi c'era. Niente appunti telegrafici: frasi complete, ogni concetto spiegato prima a parole semplici e poi con il termine tecnico, sigle sciolte, esempi concreti, transizioni tra le sezioni, tabelle solo per confrontare e sempre accompagnate da una spiegazione. Il modello sono le note in `Argomenti/`; le regole complete sono nella sezione "Stile del vault" della guida.
 
 Struttura della nota:
 
@@ -97,10 +101,13 @@ tags:
 
 > [!todo] Info sul corso          ← solo se ci sono informazioni organizzative
 
->[!definition] Concetto chiave -> definizione in una riga   ← apertura tipica del vault
+Uno o due paragrafi introduttivi: da quale problema concreto parte la lezione, come si collega
+alla precedente, quali sono i passaggi che seguiranno.
 
 ## Primo argomento
-...
+Il problema o la domanda → la spiegazione a parole semplici → il termine tecnico:
+>[!definition] Concetto chiave -> definizione in una riga
+Poi esempi, confronti (tabella preceduta da prosa), eccezioni.
 
 ---
 
@@ -122,7 +129,7 @@ tags:
 - Niente titolo `# H1` nel corpo (Obsidian mostra già il nome del file): si parte con `##`.
 - `materiale:` elenca i file abbinati (lista vuota `[]` se nessuno).
 - `argomenti:` 3-6 parole chiave minuscole, con il trattino al posto degli spazi.
-- Una nota completa di una lezione da 2 ore occupa tipicamente 150-400 righe: **completa ma non prolissa**, è materiale di studio.
+- Una nota completa di una lezione da 2-3 ore occupa tipicamente 200-450 righe: **completa e spiegata, ma non prolissa**. Ogni frase deve aggiungere comprensione, non riempire.
 
 ## 6. Controllo finale
 
@@ -132,7 +139,8 @@ Prima del commit rileggi la nota e verifica:
 - le tabelle hanno la riga di separazione `| --- |` e lo stesso numero di colonne in ogni riga;
 - i wikilink puntano a note che esistono davvero (nome esatto del file senza `.md`);
 - i blocchi `mermaid` hanno sintassi valida (etichette con caratteri speciali tra virgolette);
-- non sono rimasti intercalari, segnaposto o frasi della trascrizione copiate di peso.
+- non sono rimasti intercalari, segnaposto o frasi della trascrizione copiate di peso;
+- **prova di comprensione**: leggendo solo la nota, uno studente che non era a lezione capirebbe ogni sezione? Se una sezione è solo un elenco di termini o una tabella senza spiegazione, riscrivila.
 
 ## 7. Generare il PDF della lezione
 

@@ -2,16 +2,29 @@
 
 ## Stile del vault (da rispettare)
 
-Lo stile è quello delle note già presenti (vedi ad esempio `15. Cloud 2 - Migrazione e Virtualizzazione 16-11-2026.md`):
+Le note devono **spiegare**, come fa il prof a lezione, non elencare: chi le legge deve capire l'argomento anche se non era in aula. Il modello di riferimento sono le note in `Argomenti/` (es. `Argomenti/8. Cloud computing.md`).
 
-- frasi **brevi e asciutte**, da appunto, non da manuale: niente introduzioni ("In questa lezione vedremo..."), niente conclusioni retoriche;
+**Spiegare, non elencare**
+- ogni sezione si apre con il **problema** o la domanda a cui risponde ("perché serve?", "cosa succede se manca?"), poi arriva la soluzione;
+- ogni concetto si spiega **prima a parole semplici** (cos'è, a cosa serve, perché esiste) e solo dopo arriva il termine tecnico in **grassetto** e il callout `definition`;
+- ogni sigla si scioglie e si spiega la prima volta che compare (es. "la **PDND** (Piattaforma Digitale Nazionale Dati), cioè...");
+- **esempi concreti** e quotidiani per ogni concetto astratto (un comune, un supermercato, un cittadino che cambia residenza); se possibile un esempio che ritorna in tutta la nota;
+- **analogie** dove aiutano davvero (HDFS come biblioteca con più sedi, IaaS/PaaS/SaaS come la pizza), in un callout `> [!tip] In parole semplici`;
+- gli aneddoti e i casi raccontati dal prof si riportano per intero, con la loro **morale**, in `> [!example]`.
+
+**Scrittura**
+- frasi complete e paragrafi brevi (3-5 righe); niente frasi spezzate da appunto, niente elenchi di sole parole chiave;
+- **transizioni** tra le sezioni ("Abbiamo visto che... Ora resta da capire..."), così il testo ha un filo logico;
+- gli elenchi puntati vanno bene per enumerare elementi paralleli, ma ogni punto è una frase che spiega, non un'etichetta;
+- `->` solo nelle catene di processo brevi (`censimento -> analisi -> qualità`), non al posto di un ragionamento;
 - **grassetto** sui termini chiave, non su frasi intere;
-- `->` per conseguenze, passaggi logici e catene di processo (`censimento -> analisi -> qualità`);
-- elenchi puntati con la minuscola iniziale e senza punto finale;
-- `(es. ...)` per gli esempi brevi dentro la frase;
-- **tabelle** ogni volta che si confrontano 2+ concetti su più caratteristiche (tipi, modelli, livelli, pro/contro);
+- registro chiaro e diretto, senza retorica e senza formule vuote ("è importante sottolineare che...").
+
+**Struttura**
+- **tabelle** per confrontare 2+ concetti su più caratteristiche (tipi, modelli, livelli, pro/contro), sempre **precedute da una spiegazione in prosa**: la tabella riassume, non sostituisce il testo;
 - `---` per separare i blocchi tematici principali (tra un `##` e l'altro);
-- titoli: `##` per gli argomenti, `###` per i sotto-argomenti, `####` solo se serve davvero.
+- titoli: `##` per gli argomenti, `###` per i sotto-argomenti, `####` solo se serve davvero;
+- **non togliere contenuti** per spiegare meglio: articoli di legge, numeri, sigle, soglie e sanzioni restano tutti, ma spiegati.
 
 ## Callout
 
@@ -33,7 +46,7 @@ Sintassi:
 
 | Callout | Alias | Colore | Uso nelle note del corso |
 | --- | --- | --- | --- |
-| `[!definition]` | (personalizzato del vault) | come `note` (blu, icona matita) | **definizione** di un concetto, in una riga: `>[!definition] Termine -> definizione`. È l'apertura tipica di ogni nota e di ogni concetto centrale |
+| `[!definition]` | (personalizzato del vault) | come `note` (blu, icona matita) | **definizione** di un concetto, in una riga: `>[!definition] Termine -> definizione`. Arriva **dopo** la spiegazione a parole semplici, per fissare il termine tecnico di ogni concetto centrale |
 | `[!note]` | | blu | osservazione generale, precisazione |
 | `[!abstract]` | `summary`, `tldr` | azzurro | sintesi; `[!abstract]- Dalla dispensa` per i contenuti presi solo dal materiale del prof; `[!summary]` per il riepilogo finale |
 | `[!info]` | | blu | contesto, dati di fatto, riferimenti normativi, numeri e date da ricordare |
