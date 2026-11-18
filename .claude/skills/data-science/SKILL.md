@@ -1,8 +1,8 @@
 ---
 name: data-science
-description: Trasforma la trascrizione integrale di una lezione (o gli appunti presi a lezione) del corso "Data Science e Diritto" in una nota Obsidian completa, abbinandola al materiale del prof in Materiale/, poi fa commit e push su main. Usare quando l'utente scrive /data-science seguito da trascrizione, appunti o percorso di un file.
+description: Trasforma la trascrizione integrale di una lezione (o gli appunti presi a lezione) del corso "Data Science e Diritto" in una nota Obsidian completa e nel relativo PDF impaginato, abbinandola al materiale del prof in Materiale/, poi fa commit e push su main. Usare quando l'utente scrive /data-science seguito da trascrizione, appunti o percorso di un file.
 argument-hint: <trascrizione o appunti della lezione, oppure percorso di un file .txt/.md>
-allowed-tools: Read, Write, Edit, Glob, Grep, Bash(python3:*), Bash(git:*), Bash(ls:*), Bash(date:*), Bash(wc:*)
+allowed-tools: Read, Write, Edit, Glob, Grep, Bash(python3:*), Bash(git:*), Bash(ls:*), Bash(date:*), Bash(wc:*), Bash(pdftoppm:*), Bash(pdfinfo:*)
 ---
 
 # /data-science: dalla lezione alla nota Obsidian
@@ -13,7 +13,7 @@ Input dell'utente:
 $ARGUMENTS
 </input>
 
-Lavora **in autonomia dall'inizio alla fine, senza fare domande**: ogni dubbio (numero della lezione, titolo, data, materiale da abbinare) si risolve con il criterio più ragionevole descritto qui sotto. Alla fine la nota è scritta, committata e pushata su `main`. Tutto il testo della nota è **in italiano**.
+Lavora **in autonomia dall'inizio alla fine, senza fare domande**: ogni dubbio (numero della lezione, titolo, data, materiale da abbinare) si risolve con il criterio più ragionevole descritto qui sotto. Alla fine la nota e il suo PDF sono scritti, committati e pushati su `main`. Tutto il testo della nota è **in italiano**.
 
 Se l'input è vuoto, rispondi solo con `Uso: /data-science <trascrizione o appunti>` e fermati.
 
@@ -134,22 +134,35 @@ Prima del commit rileggi la nota e verifica:
 - i blocchi `mermaid` hanno sintassi valida (etichette con caratteri speciali tra virgolette);
 - non sono rimasti intercalari, segnaposto o frasi della trascrizione copiate di peso.
 
-## 7. Commit e push
+## 7. Generare il PDF
+
+Ogni nota ha anche la sua versione PDF impaginata (testata con corso, numero e data della lezione, callout colorati, tabelle, schemi mermaid, formule, immagini, piè di pagina con numero di pagina):
 
 ```bash
-git add "<nome nota>.md"
+python3 -I .claude/skills/data-science/scripts/md_to_pdf.py "<nome nota>.md"
+```
+
+- Il PDF finisce in `PDF/<nome nota>.pdf` (la cartella viene creata se manca). Se hai integrato una nota esistente, rigenera il suo PDF.
+- Lo script usa Chrome headless e scarica dalla rete font e librerie (marked, mermaid, KaTeX): serve la connessione.
+- **Controlla il risultato** prima del commit: `pdftoppm -r 60 -png "PDF/<nome nota>.pdf" <cartella temporanea>/p` e guarda almeno le pagine con tabelle e schemi mermaid. Se qualcosa è rotto (tabella sbordata, callout non riconosciuto, schema vuoto), correggi il markdown della nota e rigenera.
+- Se Chrome non c'è o la generazione fallisce, non bloccare il resto: fai commit e push della sola nota e segnalalo nella risposta finale.
+
+## 8. Commit e push
+
+```bash
+git add "<nome nota>.md" "PDF/<nome nota>.pdf"
 git commit -m "Aggiunge gli appunti della lezione N su <argomento>"
 git push origin main
 ```
 
 - Messaggio di commit in italiano, sullo stile dei precedenti (`Aggiunge gli appunti della lezione 15 su migrazione al cloud e virtualizzazione`; se hai integrato una nota esistente: `Integra gli appunti della lezione N su ...`). Aggiungi le righe di attribuzione richieste dall'ambiente, se presenti.
-- Aggiungi **solo** la nota creata o modificata, non altri file.
+- Aggiungi **solo** la nota e il suo PDF, non altri file.
 - Se il push viene rifiutato perché il remoto è avanti: `git pull --rebase origin main` e ripeti il push. Non usare mai `--force`.
 
-## 8. Risposta finale all'utente
+## 9. Risposta finale all'utente
 
 Breve, in italiano:
-- nome della nota creata (come link markdown) e numero di righe;
+- nome della nota creata e del suo PDF (come link markdown), numero di righe e di pagine;
 - materiale abbinato e perché (una riga), oppure "nessun materiale pertinente";
 - correzioni importanti fatte alla trascrizione (es. termini storpiati), se ce ne sono;
 - hash del commit e conferma del push.

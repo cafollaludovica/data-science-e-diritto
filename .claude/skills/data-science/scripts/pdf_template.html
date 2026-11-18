@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>{{TITOLO_PAGINA}}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<style>
+  :root {
+    --ink: #1c2230;
+    --muted: #5d6677;
+    --rule: #dfe3ea;
+    --accent: #2b4c7e;
+    --accent-soft: #eef2f8;
+    --mark: #fff3a8;
+  }
+  @page {
+    size: A4;
+    margin: 18mm 17mm 20mm 17mm;
+    @bottom-left {
+      content: "{{PIEDE}}";
+      font: 400 7.5pt Inter, "Helvetica Neue", Arial, sans-serif;
+      color: #8a93a3;
+    }
+    @bottom-right {
+      content: counter(page) " / " counter(pages);
+      font: 500 7.5pt Inter, "Helvetica Neue", Arial, sans-serif;
+      color: #8a93a3;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body {
+    margin: 0;
+    background: #fff;
+    color: var(--ink);
+    font: 400 10.2pt/1.55 "Source Serif 4", Charter, Georgia, serif;
+    hyphens: auto;
+    text-align: left;
+  }
+
+  /* ---------- Testata ---------- */
+  header.testata {
+    border-bottom: 2px solid var(--accent);
+    padding-bottom: 12pt;
+    margin-bottom: 18pt;
+  }
+  .corso {
+    font: 600 7.5pt Inter, sans-serif;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  .corso b { color: var(--muted); font-weight: 500; }
+  header h1 {
+    font: 700 22pt/1.15 Inter, "Helvetica Neue", sans-serif;
+    letter-spacing: -.015em;
+    margin: 6pt 0 6pt;
+    color: var(--ink);
+  }
+  .meta { font: 400 9pt Inter, sans-serif; color: var(--muted); }
+  .chip { margin-top: 8pt; display: flex; flex-wrap: wrap; gap: 4pt; }
+  .chip span {
+    font: 500 7.5pt Inter, sans-serif;
+    background: var(--accent-soft);
+    color: var(--accent);
+    border-radius: 3pt;
+    padding: 2pt 6pt;
+    text-transform: lowercase;
+  }
+
+  /* ---------- Testo ---------- */
+  h2, h3, h4 { font-family: Inter, "Helvetica Neue", sans-serif; color: var(--ink); break-after: avoid; page-break-after: avoid; }
+  h2 {
+    font-size: 14pt; font-weight: 700; letter-spacing: -.01em;
+    margin: 20pt 0 8pt; padding-bottom: 4pt;
+    border-bottom: 1px solid var(--rule);
+  }
+  h2::before {
+    content: ""; display: inline-block; width: 4pt; height: 12pt;
+    background: var(--accent); border-radius: 1pt;
+    margin-right: 7pt; vertical-align: -1pt;
+  }
+  h3 { font-size: 11.5pt; font-weight: 600; margin: 14pt 0 5pt; color: var(--accent); }
+  h4 { font-size: 10.5pt; font-weight: 600; margin: 10pt 0 4pt; }
+  p { margin: 0 0 6pt; orphans: 3; widows: 3; }
+  ul, ol { margin: 0 0 7pt; padding-left: 16pt; }
+  li { margin: 1.5pt 0; }
+  li::marker { color: var(--accent); }
+  strong { font-weight: 700; color: #111827; }
+  mark { background: var(--mark); padding: 0 1pt; border-radius: 1.5pt; }
+  hr { border: 0; height: 0; margin: 4pt 0; }
+  a, .wikilink { color: var(--accent); text-decoration: none; border-bottom: 1px dotted #9aaccb; }
+  code {
+    font: 400 8.6pt "JetBrains Mono", Menlo, monospace;
+    background: #f3f4f7; border-radius: 2.5pt; padding: .5pt 3pt;
+  }
+  pre { background: #f6f7f9; border: 1px solid var(--rule); border-radius: 4pt; padding: 7pt 9pt; overflow: hidden; break-inside: avoid; }
+  pre code { background: none; padding: 0; white-space: pre-wrap; }
+  img { max-width: 100%; display: block; margin: 8pt auto; border-radius: 3pt; }
+
+  /* ---------- Tabelle ---------- */
+  table {
+    width: 100%; border-collapse: collapse; margin: 6pt 0 10pt;
+    font: 400 8.6pt/1.4 Inter, "Helvetica Neue", sans-serif;
+    break-inside: auto;
+  }
+  thead { display: table-header-group; }
+  tr { break-inside: avoid; page-break-inside: avoid; }
+  th {
+    background: var(--accent); color: #fff; font-weight: 600; text-align: left;
+    padding: 5pt 7pt; border: 1px solid var(--accent);
+  }
+  td { padding: 4.5pt 7pt; border: 1px solid var(--rule); vertical-align: top; }
+  tbody tr:nth-child(even) td { background: #f7f8fb; }
+  td strong { color: var(--ink); }
+
+  /* ---------- Callout ---------- */
+  .callout {
+    --c: 68, 138, 255;
+    background: rgba(var(--c), .07);
+    border-left: 3pt solid rgb(var(--c));
+    border-radius: 0 4pt 4pt 0;
+    padding: 7pt 10pt 7pt 11pt;
+    margin: 8pt 0 10pt;
+    break-inside: avoid; page-break-inside: avoid;
+  }
+  .callout-titolo {
+    display: flex; align-items: baseline; gap: 6pt;
+    font: 600 9.2pt/1.35 Inter, "Helvetica Neue", sans-serif;
+    color: rgb(var(--c));
+  }
+  .callout-tipo {
+    flex: none;
+    font: 700 6.5pt Inter, sans-serif; letter-spacing: .1em; text-transform: uppercase;
+    color: #fff; background: rgb(var(--c)); border-radius: 2pt; padding: 1.5pt 4.5pt;
+    position: relative; top: -1pt;
+  }
+  .callout-titolo .testo-titolo { color: var(--ink); }
+  .callout-corpo { margin-top: 4pt; font-size: 9.8pt; }
+  .callout-corpo > :last-child { margin-bottom: 0; }
+  .callout.solo-titolo .callout-corpo { display: none; }
+  .callout.definition { background: var(--accent-soft); border-left-color: var(--accent); }
+  .callout.definition .callout-titolo { display: block; font: 400 10pt/1.5 "Source Serif 4", Georgia, serif; color: var(--ink); }
+  .callout.definition .termine { font: 700 10pt Inter, sans-serif; color: var(--accent); }
+  .callout.definition .callout-tipo { background: var(--accent); margin-right: 6pt; }
+  .callout.quote { font-style: italic; }
+  .callout .callout { margin: 6pt 0; }
+
+  .note, .info, .todo { --c: 52, 120, 220; }
+  .abstract, .summary, .tldr { --c: 0, 151, 167; }
+  .tip, .hint, .important { --c: 0, 150, 136; }
+  .success, .check, .done { --c: 46, 140, 70; }
+  .question, .help, .faq { --c: 196, 132, 0; }
+  .warning, .caution, .attention { --c: 222, 110, 20; }
+  .failure, .fail, .missing, .danger, .error, .bug { --c: 205, 50, 50; }
+  .example { --c: 124, 77, 200; }
+  .quote, .cite { --c: 110, 118, 130; }
+
+  /* ---------- Mermaid e formule ---------- */
+  .mermaid { text-align: center; margin: 8pt 0 12pt; break-inside: avoid; }
+  .mermaid svg { max-width: 100%; height: auto; }
+  .katex { font-size: 1.02em; }
+  .katex-display { margin: 6pt 0; }
+</style>
+</head>
+<body>
+<header class="testata">
+  <div class="corso">{{CORSO}} <b>· {{ETICHETTA}}</b></div>
+  <h1>{{TITOLO}}</h1>
+  <div class="meta">{{DATA}}</div>
+  <div class="chip">{{CHIP}}</div>
+</header>
+<main id="contenuto"></main>
+
+<script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
+<script>
+(async () => {
+  let md = {{MARKDOWN_JSON}};
+
+  // 1. formule: le tolgo prima di marked (che altrimenti tocca _ e *) e le rimetto dopo
+  const formule = [];
+  const parti = md.split(/(```[\s\S]*?```|`[^`\n]+`)/);
+  md = parti.map((p, i) => i % 2 ? p : p
+      .replace(/\$\$([\s\S]+?)\$\$/g, (_, f) => `@@F${formule.push([f, true]) - 1}@@`)
+      .replace(/\$(?!\s)([^$\n]+?)(?<!\s)\$/g, (_, f) => `@@F${formule.push([f, false]) - 1}@@`)
+  ).join("");
+
+  marked.setOptions({ gfm: true, breaks: false });
+  let htmlOut = marked.parse(md);
+  htmlOut = htmlOut.replace(/@@F(\d+)@@/g, (_, i) => {
+    const [f, display] = formule[+i];
+    try { return window.katex ? katex.renderToString(f, { displayMode: display, throwOnError: false }) : f; }
+    catch (e) { return f; }
+  });
+  const main = document.getElementById("contenuto");
+  main.innerHTML = htmlOut;
+
+  // 2. callout Obsidian
+  const ETICHETTE = {
+    note: "Nota", info: "Info", todo: "Da sapere", abstract: "Sintesi", summary: "Riepilogo", tldr: "In breve",
+    tip: "Suggerimento", hint: "Suggerimento", important: "Importante", success: "Vantaggi", check: "Ok", done: "Fatto",
+    question: "Domanda", help: "Domanda", faq: "FAQ", warning: "Attenzione", caution: "Attenzione", attention: "Attenzione",
+    failure: "Da evitare", fail: "Da evitare", missing: "Mancante", danger: "Pericolo", error: "Errore", bug: "Bug",
+    example: "Esempio", quote: "Citazione", cite: "Citazione", definition: "Definizione",
+  };
+  document.querySelectorAll("blockquote").forEach(bq => {
+    const p = bq.firstElementChild;
+    if (!p || p.tagName !== "P") return;
+    const m = p.innerHTML.match(/^\s*\[!([\w-]+)\][+-]?[ \t]*([^\n]*)\n?([\s\S]*)$/);
+    if (!m) return;
+    const tipo = m[1].toLowerCase();
+    const titolo = m[2].trim();
+    const resto = m[3].trim();
+    const box = document.createElement("div");
+    box.className = `callout ${tipo}`;
+    const etichetta = ETICHETTE[tipo] || tipo;
+    const head = document.createElement("div");
+    head.className = "callout-titolo";
+    if (tipo === "definition" && titolo.includes("→")) {
+      const [termine, ...def] = titolo.split("→");
+      head.innerHTML = `<span class="callout-tipo">${etichetta}</span><span class="termine">${termine.trim()}</span> — ${def.join("→").trim()}`;
+    } else {
+      head.innerHTML = `<span class="callout-tipo">${etichetta}</span>` + (titolo ? `<span class="testo-titolo">${titolo}</span>` : "");
+    }
+    const corpo = document.createElement("div");
+    corpo.className = "callout-corpo";
+    if (resto) { const np = document.createElement("p"); np.innerHTML = resto; corpo.appendChild(np); }
+    p.remove();
+    while (bq.firstChild) corpo.appendChild(bq.firstChild);
+    box.appendChild(head);
+    if (corpo.textContent.trim() || corpo.querySelector("img,table,svg")) box.appendChild(corpo);
+    else box.classList.add("solo-titolo");
+    bq.replaceWith(box);
+  });
+
+  // 3. mermaid
+  const blocchi = main.querySelectorAll("pre > code.language-mermaid");
+  if (blocchi.length && window.mermaid) {
+    // i font web devono essere caricati prima che mermaid misuri le etichette
+    try { await document.fonts.ready; await document.fonts.load("13px Inter"); } catch (e) {}
+    blocchi.forEach(code => {
+      const d = document.createElement("div");
+      d.className = "mermaid";
+      d.textContent = code.textContent;
+      code.parentElement.replaceWith(d);
+    });
+    mermaid.initialize({
+      startOnLoad: false, theme: "base", securityLevel: "loose",
+      themeVariables: {
+        fontFamily: "Inter, Helvetica Neue, sans-serif", fontSize: "13px",
+        primaryColor: "#eef2f8", primaryBorderColor: "#2b4c7e", primaryTextColor: "#1c2230",
+        lineColor: "#2b4c7e", secondaryColor: "#f7f8fb", tertiaryColor: "#ffffff",
+      },
+      flowchart: { htmlLabels: true, curve: "basis" },
+    });
+    try { await mermaid.run({ querySelector: ".mermaid" }); } catch (e) { console.error(e); }
+  }
+  document.body.dataset.pronto = "1";
+})();
+</script>
+</body>
+</html>
