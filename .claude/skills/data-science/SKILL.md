@@ -157,19 +157,29 @@ Oltre alle note per lezione, il vault ha le note **per argomento** in `Argomenti
 4. Stile: come le note per lezione (callout, tabelle, grassetti), ma più **discorsivo**: ogni sezione si apre con una o due frasi che la collegano alla precedente. Niente riferimenti alla singola lezione nel testo ("oggi il prof…"): gli aneddoti diventano esempi.
 5. Rigenera il PDF: `python3 -I .claude/skills/data-science/scripts/md_to_pdf.py "Argomenti/<nota>.md"` → va in `PDF per argomento/`, con indice automatico. Controllalo come al passo 7.
 
-## 9. Commit e push
+## 9. Aggiornare i materiali di studio
+
+La cartella `Studio/` contiene la mappa del corso, i piani di studio e le domande di autoverifica (PDF in `PDF per lo studio/`). Dopo ogni lezione:
+
+1. in `Studio/1. Mappa del corso e calendario.md` sposta la lezione dalla tabella "Le lezioni che mancano" a "Le lezioni già fatte" (numero, wikilink alla nota, argomento) e, se l'argomento reale è diverso da quello ipotizzato, correggi le righe successive; aggiorna lo **stato** delle dispense e la data in `sottotitolo`;
+2. in `Studio/3. Domande di autoverifica.md` aggiungi 3-6 domande con risposta (callout `> [!question]-`) nella sezione dell'argomento, e togli da "Argomenti in arrivo" quelle a cui la lezione ha risposto;
+3. rigenera i PDF dei file toccati con `md_to_pdf.py` (vanno da soli in `PDF per lo studio/`).
+
+Non cambiare `Studio/2. Piani di studio.md` né il file `.ics` se non lo chiede l'utente: sono il suo calendario.
+
+## 10. Commit e push
 
 ```bash
-git add "<nome nota>.md" "PDF per lezione/<nome nota>.pdf" "Argomenti/<nota argomento>.md" "PDF per argomento/<nota argomento>.pdf"
+git add "<nome nota>.md" "PDF per lezione/<nome nota>.pdf" "Argomenti/<nota argomento>.md" "PDF per argomento/<nota argomento>.pdf" Studio "PDF per lo studio"
 git commit -m "Aggiunge gli appunti della lezione N su <argomento>"
 git push origin main
 ```
 
 - Messaggio di commit in italiano, sullo stile dei precedenti (`Aggiunge gli appunti della lezione 15 su migrazione al cloud e virtualizzazione`; se hai integrato una nota esistente: `Integra gli appunti della lezione N su ...`). Aggiungi le righe di attribuzione richieste dall'ambiente, se presenti.
-- Aggiungi **solo** i file della lezione e dell'argomento toccati, non altri.
+- Aggiungi **solo** i file della lezione, dell'argomento e dello studio toccati, non altri.
 - Se il push viene rifiutato perché il remoto è avanti: `git pull --rebase origin main` e ripeti il push. Non usare mai `--force`.
 
-## 10. Risposta finale all'utente
+## 11. Risposta finale all'utente
 
 Breve, in italiano:
 - nome della nota creata e del suo PDF (come link markdown), numero di righe e di pagine;

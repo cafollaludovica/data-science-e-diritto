@@ -10,6 +10,14 @@ Le dispense del corso sono nella cartella `Materiale/`.
 - **Per lezione**: le note numerate nella cartella principale, con i PDF in `PDF per lezione/`.
 - **Per argomento**: le note in `Argomenti/`, che uniscono in un testo discorsivo le lezioni dello stesso tema, con i PDF in `PDF per argomento/`.
 
+## Preparare l'esame
+
+La cartella `Studio/` (PDF in `PDF per lo studio/`) contiene:
+- **Mappa del corso e calendario**: dispense, lezioni fatte e ipotesi sulle lezioni fino al 22 dicembre;
+- **Piani di studio**: tre piani (costante, weekend, recupero) con caselle da spuntare, fino all'esame di gennaio;
+- **Domande di autoverifica**: domande con risposta per ogni argomento;
+- **Piano A - calendario.ics**: le sessioni del piano A da importare in Google Calendar, Apple Calendario o Outlook.
+
 ## Generare una nuova nota
 
 In Claude Code, dalla cartella del repository:

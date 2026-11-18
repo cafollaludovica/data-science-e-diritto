@@ -1,0 +1,622 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//data-science-e-diritto//piano-di-studio//IT
+CALSCALE:GREGORIAN
+X-WR-CALNAME:Piano di studio - Data Science e Diritto
+X-WR-TIMEZONE:Europe/Rome
+BEGIN:VTIMEZONE
+TZID:Europe/Rome
+BEGIN:STANDARD
+DTSTART:19701025T030000
+RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU
+TZOFFSETFROM:+0200
+TZOFFSETTO:+0100
+TZNAME:CET
+END:STANDARD
+BEGIN:DAYLIGHT
+DTSTART:19700329T020000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU
+TZOFFSETFROM:+0100
+TZOFFSETTO:+0200
+TZNAME:CEST
+END:DAYLIGHT
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:pds-20261119-0@data-science-e-diritto
+DTSTAMP:20261118T133524Z
+DTSTART;TZID=Europe/Rome:20261119T173000
+DTEND;TZID=Europe/Rome:20261119T181500
+SUMMARY:Studio DSeD - recuperare le note delle lezioni 3 e 6
+DESCRIPTION:recuperare le note delle lezioni 3 e 6 (registrazioni o appunti di un compagno → `/data-science`)
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Studio DSeD: recuperare le note delle lezioni 3 e 6
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:pds-20261120-1@data-science-e-diritto
+DTSTAMP:20261118T133524Z
+DTSTART;TZID=Europe/Rome:20261120T173000
+DTEND;TZID=Europe/Rome:20261120T183000
+SUMMARY:Studio DSeD - Argomento 1 - Big Data e Hadoop
+DESCRIPTION:Argomento 1 - Big Data e Hadoop + domande
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Studio DSeD: Argomento 1 - Big Data e Hadoop
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:pds-20261122-2@data-science-e-diritto
+DTSTAMP:20261118T133524Z
+DTSTART;TZID=Europe/Rome:20261122T100000
+DTEND;TZID=Europe/Rome:20261122T113000
+SUMMARY:Studio DSeD - Argomento 2
+DESCRIPTION:Argomento 2\, prima metà: principi\, livelli\, modello multidimensionale\, OLAP
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Studio DSeD: Argomento 2\, prima metà: principi\, livelli\, modello multidim
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:pds-20261123-3@data-science-e-diritto
+DTSTAMP:20261118T133524Z
+DTSTART;TZID=Europe/Rome:20261123T203000
+DTEND;TZID=Europe/Rome:20261123T210000
+SUMMARY:Nota della lezione con /data-science
+DESCRIPTION:lezione (interoperabilità) → nota in serata
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Nota della lezione con /data-science
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:pds-20261124-4@data-science-e-diritto
+DTSTAMP:20261118T133524Z
+DTSTART;TZID=Europe/Rome:20261124T203000
+DTEND;TZID=Europe/Rome:20261124T210000
+SUMMARY:Nota della lezione con /data-science
+DESCRIPTION:lezione (sicurezza dei dati) → nota in serata
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Nota della lezione con /data-science
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:pds-20261125-5@data-science-e-diritto
+DTSTAMP:20261118T133524Z
+DTSTART;TZID=Europe/Rome:20261125T173000
+DTEND;TZID=Europe/Rome:20261125T183000
+SUMMARY:Studio DSeD - Argomento 2
+DESCRIPTION:Argomento 2\, seconda metà: schemi\, metadati\, ETL\, Data Lake e Lakehouse + domande
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Studio DSeD: Argomento 2\, seconda metà: schemi\, metadati\, ETL\, Data Lake 
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:pds-20261126-6@data-science-e-diritto
+DTSTAMP:20261118T133524Z
+DTSTART;TZID=Europe/Rome:20261126T173000
+DTEND;TZID=Europe/Rome:20261126T183000
+SUMMARY:Studio DSeD - Argomento 3 - Analisi dei dati
+DESCRIPTION:Argomento 3 - Analisi dei dati\, KDD e ML + domande
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Studio DSeD: Argomento 3 - Analisi dei dati\, KDD e ML
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:pds-20261127-7@data-science-e-diritto
+DTSTAMP:20261118T133524Z
+DTSTART;TZID=Europe/Rome:20261127T173000
+DTEND;TZID=Europe/Rome:20261127T183000
+SUMMARY:Studio DSeD - Argomento 4 - NLP
+DESCRIPTION:Argomento 4 - NLP\, ontologie e web semantico + domande
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Studio DSeD: Argomento 4 - NLP\, ontologie e web semantico
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:pds-20261129-8@data-science-e-diritto
+DTSTAMP:20261118T133524Z
+DTSTART;TZID=Europe/Rome:20261129T100000
+DTEND;TZID=Europe/Rome:20261129T113000
+SUMMARY:Studio DSeD - ripasso settimanale
+DESCRIPTION:ripasso settimanale: domande degli argomenti 1-4 senza guardare\, segnare gli errori
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Studio DSeD: ripasso settimanale: domande degli argomenti 1-4 senza guard
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:pds-20261130-9@data-science-e-diritto
+DTSTAMP:20261118T133524Z
+DTSTART;TZID=Europe/Rome:20261130T203000
+DTEND;TZID=Europe/Rome:20261130T210000
+SUMMARY:Nota della lezione con /data-science
+DESCRIPTION:lezione (NoSQL) → nota in serata
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Nota della lezione con /data-science
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:pds-20261201-10@data-science-e-diritto
+DTSTAMP:20261118T133524Z
+DTSTART;TZID=Europe/Rome:20261201T203000
+DTEND;TZID=Europe/Rome:20261201T210000
+SUMMARY:Nota della lezione con /data-science
+DESCRIPTION:lezione (IA 1) → nota in serata
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Nota della lezione con /data-science
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:pds-20261202-11@data-science-e-diritto
+DTSTAMP:20261118T133524Z
+DTSTART;TZID=Europe/Rome:20261202T173000
+DTEND;TZID=Europe/Rome:20261202T190000
+SUMMARY:Studio DSeD - Argomento 5
+DESCRIPTION:Argomento 5\, parte GDPR: principi\, diritti\, obblighi\, DPO\, sanzioni
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Studio DSeD: Argomento 5\, parte GDPR: principi\, diritti\, obblighi\, DPO\, s
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:pds-20261203-12@data-science-e-diritto
+DTSTAMP:20261118T133524Z
+DTSTART;TZID=Europe/Rome:20261203T173000
+DTEND;TZID=Europe/Rome:20261203T183000
+SUMMARY:Studio DSeD - Argomento 5
+DESCRIPTION:Argomento 5\, parte IA: AI Act e quadro italiano + domande
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Studio DSeD: Argomento 5\, parte IA: AI Act e quadro italiano
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:pds-20261204-13@data-science-e-diritto
+DTSTAMP:20261118T133524Z
+DTSTART;TZID=Europe/Rome:20261204T173000
+DTEND;TZID=Europe/Rome:20261204T183000
+SUMMARY:Studio DSeD - Argomento 6
+DESCRIPTION:Argomento 6\, prima metà: CAD\, diritti\, governance\, firme e crittografia
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Studio DSeD: Argomento 6\, prima metà: CAD\, diritti\, governance\, firme e c
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:pds-20261206-14@data-science-e-diritto
+DTSTAMP:20261118T133524Z
+DTSTART;TZID=Europe/Rome:20261206T100000
+DTEND;TZID=Europe/Rome:20261206T113000
+SUMMARY:Studio DSeD - Argomento 6
+DESCRIPTION:Argomento 6\, seconda metà: documento informatico\, PEC\, dati della PA\, interoperabilità + domande 5-6
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Studio DSeD: Argomento 6\, seconda metà: documento informatico\, PEC\, dati 
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:pds-20261207-15@data-science-e-diritto
+DTSTAMP:20261118T133524Z
+DTSTART;TZID=Europe/Rome:20261207T203000
+DTEND;TZID=Europe/Rome:20261207T210000
+SUMMARY:Nota della lezione con /data-science
+DESCRIPTION:lezione (IA 2) → nota in serata
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Nota della lezione con /data-science
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:pds-20261208-16@data-science-e-diritto
+DTSTAMP:20261118T133524Z
+DTSTART;TZID=Europe/Rome:20261208T100000
+DTEND;TZID=Europe/Rome:20261208T120000
+SUMMARY:Studio DSeD - Argomento 7 - Open Data
+DESCRIPTION:Argomento 7 - Open Data + Argomento 8\, prima metà
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Studio DSeD: Argomento 7 - Open Data
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:pds-20261209-17@data-science-e-diritto
+DTSTAMP:20261118T133524Z
+DTSTART;TZID=Europe/Rome:20261209T173000
+DTEND;TZID=Europe/Rome:20261209T183000
+SUMMARY:Studio DSeD - Argomento 8
+DESCRIPTION:Argomento 8\, seconda metà: PA\, rischi\, valutazione + domande 7-8
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Studio DSeD: Argomento 8\, seconda metà: PA\, rischi\, valutazione
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:pds-20261210-18@data-science-e-diritto
+DTSTAMP:20261118T133524Z
+DTSTART;TZID=Europe/Rome:20261210T173000
+DTEND;TZID=Europe/Rome:20261210T181500
+SUMMARY:Studio DSeD - nota sulla sicurezza dei dati e sulle lezioni NoSQL / IA 1-2
+DESCRIPTION:nota sulla sicurezza dei dati e sulle lezioni NoSQL / IA 1-2 dentro gli argomenti aggiornati
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Studio DSeD: nota sulla sicurezza dei dati e sulle lezioni NoSQL / IA 1-2
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:pds-20261213-19@data-science-e-diritto
+DTSTAMP:20261118T133524Z
+DTSTART;TZID=Europe/Rome:20261213T100000
+DTEND;TZID=Europe/Rome:20261213T113000
+SUMMARY:Studio DSeD - ripasso settimanale
+DESCRIPTION:ripasso settimanale: domande 5-8 + errori segnati nelle settimane precedenti
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Studio DSeD: ripasso settimanale: domande 5-8
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:pds-20261214-20@data-science-e-diritto
+DTSTAMP:20261118T133524Z
+DTSTART;TZID=Europe/Rome:20261214T203000
+DTEND;TZID=Europe/Rome:20261214T210000
+SUMMARY:Nota della lezione con /data-science
+DESCRIPTION:lezione (governance dell'IA) → nota in serata
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Nota della lezione con /data-science
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:pds-20261215-21@data-science-e-diritto
+DTSTAMP:20261118T133524Z
+DTSTART;TZID=Europe/Rome:20261215T203000
+DTEND;TZID=Europe/Rome:20261215T210000
+SUMMARY:Nota della lezione con /data-science
+DESCRIPTION:lezione (analisi dei dati e statistica) → nota in serata
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Nota della lezione con /data-science
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:pds-20261216-22@data-science-e-diritto
+DTSTAMP:20261118T133524Z
+DTSTART;TZID=Europe/Rome:20261216T173000
+DTEND;TZID=Europe/Rome:20261216T183000
+SUMMARY:Studio DSeD - Argomento 5 aggiornato
+DESCRIPTION:Argomento 5 aggiornato: AI Act approfondito\, NIST\, ISO 42001\, HUDERIA
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Studio DSeD: Argomento 5 aggiornato: AI Act approfondito\, NIST\, ISO 42001
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:pds-20261217-23@data-science-e-diritto
+DTSTAMP:20261118T133524Z
+DTSTART;TZID=Europe/Rome:20261217T173000
+DTEND;TZID=Europe/Rome:20261217T183000
+SUMMARY:Studio DSeD - Argomento 3 aggiornato
+DESCRIPTION:Argomento 3 aggiornato: IA avanzata\, XAI\, statistica
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Studio DSeD: Argomento 3 aggiornato: IA avanzata\, XAI\, statistica
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:pds-20261220-24@data-science-e-diritto
+DTSTAMP:20261118T133524Z
+DTSTART;TZID=Europe/Rome:20261220T100000
+DTEND;TZID=Europe/Rome:20261220T113000
+SUMMARY:Studio DSeD - tabelle di confronto
+DESCRIPTION:tabelle di confronto: rifarle tutte a memoria (elenco nel metodo\, regola 5)
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Studio DSeD: tabelle di confronto: rifarle tutte a memoria
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:pds-20261221-25@data-science-e-diritto
+DTSTAMP:20261118T133524Z
+DTSTART;TZID=Europe/Rome:20261221T203000
+DTEND;TZID=Europe/Rome:20261221T210000
+SUMMARY:Nota della lezione con /data-science
+DESCRIPTION:lezione (IoT e data engineering) → nota in serata
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Nota della lezione con /data-science
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:pds-20261222-26@data-science-e-diritto
+DTSTAMP:20261118T133524Z
+DTSTART;TZID=Europe/Rome:20261222T203000
+DTEND;TZID=Europe/Rome:20261222T210000
+SUMMARY:Nota della lezione con /data-science
+DESCRIPTION:lezione di ripasso → segnare tutto quello che il prof dice sull'esame
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Nota della lezione con /data-science
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:pds-20261223-27@data-science-e-diritto
+DTSTAMP:20261118T133524Z
+DTSTART;TZID=Europe/Rome:20261223T173000
+DTEND;TZID=Europe/Rome:20261223T183000
+SUMMARY:Studio DSeD - Argomento 1 aggiornato
+DESCRIPTION:Argomento 1 aggiornato (NoSQL\, IoT) e lista dei punti deboli
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Studio DSeD: Argomento 1 aggiornato
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:pds-20261227-28@data-science-e-diritto
+DTSTAMP:20261118T133524Z
+DTSTART;TZID=Europe/Rome:20261227T100000
+DTEND;TZID=Europe/Rome:20261227T123000
+SUMMARY:Studio DSeD - Argomento 1 - Big Data
+DESCRIPTION:Argomento 1 - Big Data\, Hadoop\, NoSQL\, IoT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Studio DSeD: Argomento 1 - Big Data\, Hadoop\, NoSQL\, IoT
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:pds-20261228-29@data-science-e-diritto
+DTSTAMP:20261118T133524Z
+DTSTART;TZID=Europe/Rome:20261228T100000
+DTEND;TZID=Europe/Rome:20261228T123000
+SUMMARY:Studio DSeD - Argomento 2 - Data Warehouse
+DESCRIPTION:Argomento 2 - Data Warehouse\, Data Lake ed ETL
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Studio DSeD: Argomento 2 - Data Warehouse\, Data Lake ed ETL
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:pds-20261229-30@data-science-e-diritto
+DTSTAMP:20261118T133524Z
+DTSTART;TZID=Europe/Rome:20261229T100000
+DTEND;TZID=Europe/Rome:20261229T123000
+SUMMARY:Studio DSeD - Argomento 3
+DESCRIPTION:Argomento 3\, prima parte - DIKW\, BI\, KDD\, statistica
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Studio DSeD: Argomento 3\, prima parte - DIKW\, BI\, KDD\, statistica
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:pds-20261230-31@data-science-e-diritto
+DTSTAMP:20261118T133524Z
+DTSTART;TZID=Europe/Rome:20261230T100000
+DTEND;TZID=Europe/Rome:20261230T123000
+SUMMARY:Studio DSeD - Argomento 3
+DESCRIPTION:Argomento 3\, seconda parte - machine learning e IA avanzata
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Studio DSeD: Argomento 3\, seconda parte - machine learning e IA avanzata
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:pds-20270102-32@data-science-e-diritto
+DTSTAMP:20261118T133524Z
+DTSTART;TZID=Europe/Rome:20270102T100000
+DTEND;TZID=Europe/Rome:20270102T123000
+SUMMARY:Studio DSeD - Argomento 4 - NLP
+DESCRIPTION:Argomento 4 - NLP\, ontologie e web semantico
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Studio DSeD: Argomento 4 - NLP\, ontologie e web semantico
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:pds-20270103-33@data-science-e-diritto
+DTSTAMP:20261118T133524Z
+DTSTART;TZID=Europe/Rome:20270103T100000
+DTEND;TZID=Europe/Rome:20270103T123000
+SUMMARY:Studio DSeD - Argomento 5
+DESCRIPTION:Argomento 5\, prima parte - GDPR
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Studio DSeD: Argomento 5\, prima parte - GDPR
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:pds-20270104-34@data-science-e-diritto
+DTSTAMP:20261118T133524Z
+DTSTART;TZID=Europe/Rome:20270104T100000
+DTEND;TZID=Europe/Rome:20270104T123000
+SUMMARY:Studio DSeD - Argomento 5
+DESCRIPTION:Argomento 5\, seconda parte - AI Act e governance dell'IA
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Studio DSeD: Argomento 5\, seconda parte - AI Act e governance dell'IA
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:pds-20270105-35@data-science-e-diritto
+DTSTAMP:20261118T133524Z
+DTSTART;TZID=Europe/Rome:20270105T100000
+DTEND;TZID=Europe/Rome:20270105T123000
+SUMMARY:Studio DSeD - Argomento 6 - CAD
+DESCRIPTION:Argomento 6 - CAD\, firme\, documento informatico\, interoperabilità
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Studio DSeD: Argomento 6 - CAD\, firme\, documento informatico\, interoperab
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:pds-20270106-36@data-science-e-diritto
+DTSTAMP:20261118T133524Z
+DTSTART;TZID=Europe/Rome:20270106T100000
+DTEND;TZID=Europe/Rome:20270106T113000
+SUMMARY:Studio DSeD - Argomento 7 - Open Data
+DESCRIPTION:Argomento 7 - Open Data (Epifania: sessione corta\, 1 h 30)
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Studio DSeD: Argomento 7 - Open Data
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:pds-20270107-37@data-science-e-diritto
+DTSTAMP:20261118T133524Z
+DTSTART;TZID=Europe/Rome:20270107T100000
+DTEND;TZID=Europe/Rome:20270107T123000
+SUMMARY:Studio DSeD - Argomento 8 - Cloud
+DESCRIPTION:Argomento 8 - Cloud + sicurezza dei dati
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Studio DSeD: Argomento 8 - Cloud
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:pds-20270108-38@data-science-e-diritto
+DTSTAMP:20261118T133524Z
+DTSTART;TZID=Europe/Rome:20270108T100000
+DTEND;TZID=Europe/Rome:20270108T120000
+SUMMARY:Studio DSeD - simulazione 1
+DESCRIPTION:simulazione 1: tutte le domande\, cronometrate\, a voce\; segnare gli errori
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Studio DSeD: simulazione 1: tutte le domande\, cronometrate\, a voce\; segna
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:pds-20270109-39@data-science-e-diritto
+DTSTAMP:20261118T133524Z
+DTSTART;TZID=Europe/Rome:20270109T100000
+DTEND;TZID=Europe/Rome:20270109T120000
+SUMMARY:Studio DSeD - punti deboli emersi dalla simulazione
+DESCRIPTION:punti deboli emersi dalla simulazione
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Studio DSeD: punti deboli emersi dalla simulazione
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:pds-20270110-40@data-science-e-diritto
+DTSTAMP:20261118T133524Z
+DTSTART;TZID=Europe/Rome:20270110T100000
+DTEND;TZID=Europe/Rome:20270110T120000
+SUMMARY:Studio DSeD - punti deboli
+DESCRIPTION:punti deboli + tabelle di confronto
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Studio DSeD: punti deboli
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:pds-20270111-41@data-science-e-diritto
+DTSTAMP:20261118T133524Z
+DTSTART;TZID=Europe/Rome:20270111T100000
+DTEND;TZID=Europe/Rome:20270111T120000
+SUMMARY:Studio DSeD - simulazione 2 con un compagno
+DESCRIPTION:simulazione 2 con un compagno: ognuno interroga l'altro
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Studio DSeD: simulazione 2 con un compagno: ognuno interroga l'altro
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:pds-20270112-42@data-science-e-diritto
+DTSTAMP:20261118T133524Z
+DTSTART;TZID=Europe/Rome:20270112T100000
+DTEND;TZID=Europe/Rome:20270112T113000
+SUMMARY:Studio DSeD - solo i riepiloghi
+DESCRIPTION:solo i riepiloghi (`[!summary]`) di tutti gli argomenti
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Studio DSeD: solo i riepiloghi
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:pds-20270113-43@data-science-e-diritto
+DTSTAMP:20261118T133524Z
+DTSTART;TZID=Europe/Rome:20270113T100000
+DTEND;TZID=Europe/Rome:20270113T113000
+SUMMARY:Studio DSeD - articoli e numeri da sapere a memoria
+DESCRIPTION:articoli e numeri da sapere a memoria (CAD\, GDPR\, AI Act\, sanzioni\, scadenze)
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Studio DSeD: articoli e numeri da sapere a memoria
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:pds-20270114-44@data-science-e-diritto
+DTSTAMP:20261118T133524Z
+DTSTART;TZID=Europe/Rome:20270114T100000
+DTEND;TZID=Europe/Rome:20270114T120000
+SUMMARY:Studio DSeD - simulazione 3
+DESCRIPTION:simulazione 3\, solo domande sbagliate almeno una volta
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Studio DSeD: simulazione 3\, solo domande sbagliate almeno una volta
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:pds-20270115-45@data-science-e-diritto
+DTSTAMP:20261118T133524Z
+DTSTART;TZID=Europe/Rome:20270115T100000
+DTEND;TZID=Europe/Rome:20270115T110000
+SUMMARY:Studio DSeD - ripasso leggero
+DESCRIPTION:ripasso leggero
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Studio DSeD: ripasso leggero
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -147,6 +147,9 @@ def costruisci_html(path_md, radice):
         numeri = [re.match(r"\[*(\d+)\.", l).group(1) for l in lezioni if re.match(r"\[*(\d+)\.", l)]
         if numeri:
             data = ("Dalla lezione " if len(numeri) == 1 else "Dalle lezioni ") + ", ".join(numeri)
+    elif meta.get("tipo") == "studio":
+        etichetta = meta.get("etichetta") or "Studio"
+        data = meta.get("sottotitolo") or data
     else:
         etichetta = f"Lezione {numero}" if numero else "Appunti"
     piede = f"{CORSO} · {etichetta} · {titolo}".replace('"', "'")
@@ -159,7 +162,7 @@ def costruisci_html(path_md, radice):
             .replace("{{TITOLO}}", html.escape(titolo))
             .replace("{{DATA}}", html.escape(data))
             .replace("{{CHIP}}", chip)
-            .replace("{{INDICE}}", "true" if per_argomento else "false")
+            .replace("{{INDICE}}", "true" if per_argomento or meta.get("tipo") == "studio" else "false")
             .replace("{{MARKDOWN_JSON}}", json.dumps(md).replace("</", "<\\/")))
 
 
@@ -181,7 +184,7 @@ def main():
     radice = next((d for d in [path_md.parent, *path_md.parent.parents] if (d / "Allegati").is_dir()), path_md.parent)
     if out_dir is None:
         meta, _ = leggi_frontmatter(path_md.read_text(encoding="utf-8"))
-        out_dir = radice / ("PDF per argomento" if meta.get("tipo") == "argomento" else "PDF per lezione")
+        out_dir = radice / {"argomento": "PDF per argomento", "studio": "PDF per lo studio"}.get(meta.get("tipo"), "PDF per lezione")
     out_dir = out_dir.resolve()
     out_dir.mkdir(parents=True, exist_ok=True)
     pdf = out_dir / (path_md.stem + ".pdf")
