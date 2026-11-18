@@ -166,6 +166,17 @@
   .example { --c: 124, 77, 200; }
   .quote, .cite { --c: 110, 118, 130; }
 
+  /* ---------- Indice ---------- */
+  .indice {
+    background: #f7f8fb; border: 1px solid var(--rule); border-radius: 4pt;
+    padding: 10pt 14pt 8pt; margin: 0 0 16pt; break-inside: avoid;
+  }
+  .indice-titolo { font: 700 7.5pt Inter, sans-serif; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); margin-bottom: 5pt; }
+  .indice ol { margin: 0; padding-left: 15pt; font: 600 9.2pt/1.45 Inter, sans-serif; }
+  .indice li { margin: 2.5pt 0; }
+  .indice li::marker { color: var(--accent); font-weight: 700; }
+  .indice .sotto { font: 400 8pt/1.4 Inter, sans-serif; color: var(--muted); }
+
   /* ---------- Mermaid e formule ---------- */
   .mermaid { text-align: center; margin: 8pt 0 12pt; break-inside: avoid; }
   .mermaid svg { max-width: 100%; height: auto; }
@@ -266,6 +277,22 @@
       flowchart: { htmlLabels: true, curve: "basis" },
     });
     try { await mermaid.run({ querySelector: ".mermaid" }); } catch (e) { console.error(e); }
+  }
+  // 4. indice (solo per le note per argomento)
+  if ({{INDICE}}) {
+    const titoli = [...main.querySelectorAll("h2")];
+    if (titoli.length > 2) {
+      const nav = document.createElement("nav");
+      nav.className = "indice";
+      nav.innerHTML = "<div class='indice-titolo'>Indice</div><ol>" +
+        titoli.map(h => {
+          const sotto = [];
+          let n = h.nextElementSibling;
+          while (n && n.tagName !== "H2") { if (n.tagName === "H3") sotto.push(n.textContent); n = n.nextElementSibling; }
+          return `<li><span>${h.textContent}</span>` + (sotto.length ? `<div class="sotto">${sotto.join(" · ")}</div>` : "") + "</li>";
+        }).join("") + "</ol>";
+      main.prepend(nav);
+    }
   }
   document.body.dataset.pronto = "1";
 })();

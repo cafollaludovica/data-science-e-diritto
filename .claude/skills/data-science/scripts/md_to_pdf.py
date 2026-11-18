@@ -7,7 +7,8 @@ Uso:
 - legge le proprietà YAML (lezione, data, argomenti) per la testata;
 - trasforma wikilink, immagini ![[...]], ==evidenziato==, callout, mermaid e formule;
 - stampa con Chrome/Chromium headless (nessuna dipendenza Python).
-Il PDF va in PDF/<stesso nome>.pdf. Con --html salva anche l'HTML intermedio.
+Il PDF va in "PDF per lezione/" oppure, per le note con `tipo: argomento`
+(cartella Argomenti/), in "PDF per argomento/", con lo stesso nome della nota. Con --html salva anche l'HTML intermedio.
 """
 import html
 import json
@@ -137,7 +138,17 @@ def costruisci_html(path_md, radice):
     md = prepara_markdown(corpo, radice)
 
     chip = "".join(f"<span>{html.escape(a.replace('-', ' '))}</span>" for a in argomenti)
-    etichetta = f"Lezione {numero}" if numero else "Appunti"
+    per_argomento = meta.get("tipo") == "argomento"
+    if per_argomento:
+        etichetta = f"Argomento {numero}" if numero else "Argomento"
+        lezioni = meta.get("lezioni") or []
+        if isinstance(lezioni, str):
+            lezioni = [lezioni]
+        numeri = [re.match(r"\[*(\d+)\.", l).group(1) for l in lezioni if re.match(r"\[*(\d+)\.", l)]
+        if numeri:
+            data = ("Dalla lezione " if len(numeri) == 1 else "Dalle lezioni ") + ", ".join(numeri)
+    else:
+        etichetta = f"Lezione {numero}" if numero else "Appunti"
     piede = f"{CORSO} · {etichetta} · {titolo}".replace('"', "'")
     template = (Path(__file__).parent / "pdf_template.html").read_text(encoding="utf-8")
     return (template
@@ -148,6 +159,7 @@ def costruisci_html(path_md, radice):
             .replace("{{TITOLO}}", html.escape(titolo))
             .replace("{{DATA}}", html.escape(data))
             .replace("{{CHIP}}", chip)
+            .replace("{{INDICE}}", "true" if per_argomento else "false")
             .replace("{{MARKDOWN_JSON}}", json.dumps(md).replace("</", "<\\/")))
 
 
@@ -165,8 +177,12 @@ def main():
         del args[i:i + 2]
 
     path_md = Path(args[0]).resolve()
-    radice = path_md.parent
-    out_dir = (out_dir or radice / "PDF").resolve()
+    # radice del vault: la prima cartella risalendo che contiene Allegati/
+    radice = next((d for d in [path_md.parent, *path_md.parent.parents] if (d / "Allegati").is_dir()), path_md.parent)
+    if out_dir is None:
+        meta, _ = leggi_frontmatter(path_md.read_text(encoding="utf-8"))
+        out_dir = radice / ("PDF per argomento" if meta.get("tipo") == "argomento" else "PDF per lezione")
+    out_dir = out_dir.resolve()
     out_dir.mkdir(parents=True, exist_ok=True)
     pdf = out_dir / (path_md.stem + ".pdf")
 

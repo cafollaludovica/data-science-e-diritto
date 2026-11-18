@@ -1,6 +1,6 @@
 ---
 name: data-science
-description: Trasforma la trascrizione integrale di una lezione (o gli appunti presi a lezione) del corso "Data Science e Diritto" in una nota Obsidian completa e nel relativo PDF impaginato, abbinandola al materiale del prof in Materiale/, poi fa commit e push su main. Usare quando l'utente scrive /data-science seguito da trascrizione, appunti o percorso di un file.
+description: Trasforma la trascrizione integrale di una lezione (o gli appunti presi a lezione) del corso "Data Science e Diritto" in una nota Obsidian completa e nel relativo PDF impaginato, aggiorna la nota e il PDF per argomento, abbinandola al materiale del prof in Materiale/, poi fa commit e push su main. Usare quando l'utente scrive /data-science seguito da trascrizione, appunti o percorso di un file.
 argument-hint: <trascrizione o appunti della lezione, oppure percorso di un file .txt/.md>
 allowed-tools: Read, Write, Edit, Glob, Grep, Bash(python3:*), Bash(git:*), Bash(ls:*), Bash(date:*), Bash(wc:*), Bash(pdftoppm:*), Bash(pdfinfo:*)
 ---
@@ -13,7 +13,7 @@ Input dell'utente:
 $ARGUMENTS
 </input>
 
-Lavora **in autonomia dall'inizio alla fine, senza fare domande**: ogni dubbio (numero della lezione, titolo, data, materiale da abbinare) si risolve con il criterio più ragionevole descritto qui sotto. Alla fine la nota e il suo PDF sono scritti, committati e pushati su `main`. Tutto il testo della nota è **in italiano**.
+Lavora **in autonomia dall'inizio alla fine, senza fare domande**: ogni dubbio (numero della lezione, titolo, data, materiale da abbinare) si risolve con il criterio più ragionevole descritto qui sotto. Alla fine la nota, il suo PDF e la nota e il PDF dell'argomento a cui appartiene sono scritti, committati e pushati su `main`. Tutto il testo della nota è **in italiano**.
 
 Se l'input è vuoto, rispondi solo con `Uso: /data-science <trascrizione o appunti>` e fermati.
 
@@ -134,7 +134,7 @@ Prima del commit rileggi la nota e verifica:
 - i blocchi `mermaid` hanno sintassi valida (etichette con caratteri speciali tra virgolette);
 - non sono rimasti intercalari, segnaposto o frasi della trascrizione copiate di peso.
 
-## 7. Generare il PDF
+## 7. Generare il PDF della lezione
 
 Ogni nota ha anche la sua versione PDF impaginata (testata con corso, numero e data della lezione, callout colorati, tabelle, schemi mermaid, formule, immagini, piè di pagina con numero di pagina):
 
@@ -142,27 +142,38 @@ Ogni nota ha anche la sua versione PDF impaginata (testata con corso, numero e d
 python3 -I .claude/skills/data-science/scripts/md_to_pdf.py "<nome nota>.md"
 ```
 
-- Il PDF finisce in `PDF/<nome nota>.pdf` (la cartella viene creata se manca). Se hai integrato una nota esistente, rigenera il suo PDF.
+- Il PDF finisce in `PDF per lezione/<nome nota>.pdf`. Se hai integrato una nota esistente, rigenera il suo PDF.
 - Lo script usa Chrome headless e scarica dalla rete font e librerie (marked, mermaid, KaTeX): serve la connessione.
-- **Controlla il risultato** prima del commit: `pdftoppm -r 60 -png "PDF/<nome nota>.pdf" <cartella temporanea>/p` e guarda almeno le pagine con tabelle e schemi mermaid. Se qualcosa è rotto (tabella sbordata, callout non riconosciuto, schema vuoto), correggi il markdown della nota e rigenera.
+- **Controlla il risultato** prima del commit: `pdftoppm -r 60 -png "<pdf>" <cartella temporanea>/p` e guarda almeno le pagine con tabelle e schemi mermaid. Se qualcosa è rotto (tabella sbordata, callout non riconosciuto, schema minuscolo o vuoto), correggi il markdown e rigenera. Gli schemi mermaid devono essere **lineari e con pochi nodi**: quelli larghi o con diramazioni vengono rimpiccioliti e diventano illeggibili, meglio un elenco numerato.
 - Se Chrome non c'è o la generazione fallisce, non bloccare il resto: fai commit e push della sola nota e segnalalo nella risposta finale.
 
-## 8. Commit e push
+## 8. Aggiornare la nota e il PDF per argomento
+
+Oltre alle note per lezione, il vault ha le note **per argomento** in `Argomenti/` (es. `Argomenti/8. Cloud computing.md`), da cui si generano i PDF in `PDF per argomento/`. Servono a chi preferisce studiare per argomenti: ogni nota unisce in un testo **discorsivo e ordinato** tutte le lezioni dello stesso tema, senza ripetizioni.
+
+1. Leggi le proprietà `lezioni` e `argomenti` delle note in `Argomenti/` e scegli l'argomento a cui appartiene la nuova lezione. Una lezione può toccare **due argomenti** (es. la fine di un tema e l'inizio del successivo): in quel caso aggiorna entrambi, ognuno con la sua parte.
+2. **Integra** i contenuti nuovi nella nota per argomento, nel punto logico giusto e non in coda: aggiungi sezioni o righe di tabella, unisci ciò che si ripete, aggiorna l'introduzione e il riepilogo se cambia il quadro. Aggiungi la lezione alla proprietà `lezioni` e alla sezione finale "Lezioni di riferimento".
+3. Se la lezione apre un **argomento nuovo** che non rientra in nessuno esistente, crea `Argomenti/<N+1>. <Titolo>.md` con lo stesso schema delle altre: proprietà `tipo: argomento`, `lezioni`, `argomenti`, `tags`; paragrafo introduttivo che spiega il filo logico; sezioni `##` separate da `---`; `## Riepilogo` con `[!summary]`; `## Lezioni di riferimento`.
+4. Stile: come le note per lezione (callout, tabelle, grassetti), ma più **discorsivo**: ogni sezione si apre con una o due frasi che la collegano alla precedente. Niente riferimenti alla singola lezione nel testo ("oggi il prof…"): gli aneddoti diventano esempi.
+5. Rigenera il PDF: `python3 -I .claude/skills/data-science/scripts/md_to_pdf.py "Argomenti/<nota>.md"` → va in `PDF per argomento/`, con indice automatico. Controllalo come al passo 7.
+
+## 9. Commit e push
 
 ```bash
-git add "<nome nota>.md" "PDF/<nome nota>.pdf"
+git add "<nome nota>.md" "PDF per lezione/<nome nota>.pdf" "Argomenti/<nota argomento>.md" "PDF per argomento/<nota argomento>.pdf"
 git commit -m "Aggiunge gli appunti della lezione N su <argomento>"
 git push origin main
 ```
 
 - Messaggio di commit in italiano, sullo stile dei precedenti (`Aggiunge gli appunti della lezione 15 su migrazione al cloud e virtualizzazione`; se hai integrato una nota esistente: `Integra gli appunti della lezione N su ...`). Aggiungi le righe di attribuzione richieste dall'ambiente, se presenti.
-- Aggiungi **solo** la nota e il suo PDF, non altri file.
+- Aggiungi **solo** i file della lezione e dell'argomento toccati, non altri.
 - Se il push viene rifiutato perché il remoto è avanti: `git pull --rebase origin main` e ripeti il push. Non usare mai `--force`.
 
-## 9. Risposta finale all'utente
+## 10. Risposta finale all'utente
 
 Breve, in italiano:
 - nome della nota creata e del suo PDF (come link markdown), numero di righe e di pagine;
+- argomento aggiornato (o creato) e cosa è cambiato nella nota per argomento;
 - materiale abbinato e perché (una riga), oppure "nessun materiale pertinente";
 - correzioni importanti fatte alla trascrizione (es. termini storpiati), se ce ne sono;
 - hash del commit e conferma del push.
