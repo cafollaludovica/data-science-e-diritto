@@ -42,6 +42,15 @@ ls *.md
 
 ## 3. Abbinare il materiale del prof
 
+Il materiale è la copia locale della **cartella Drive del corso** su Classroom ed è organizzato così:
+- `Materiale/*.docx`: le **dispense**, testo discorsivo completo. Sono la fonte principale per definizioni, articoli e numeri;
+- `Materiale/Slide/NN_*.pptx`: le **slide** delle lezioni, numerate nell'ordine in cui il prof le presenta. Seguono la scaletta della lezione: utili per capire l'ordine degli argomenti e i punti che il prof considera centrali.
+
+Quando una lezione ha sia la dispensa sia le slide, leggi **entrambe**: le slide per la struttura, la dispensa per completare e correggere. Le corrispondenze già note sono in [materiale-classroom.md](materiale-classroom.md), insieme alla procedura per riallineare `Materiale/` con Classroom quando il prof carica file nuovi.
+
+> [!tip] Se il prof cita un materiale che non c'è
+> Se l'input nomina slide o dispense assenti da `Materiale/` (es. "il materiale nuovo che ho caricato"), il vault non è allineato: segui la procedura di sincronizzazione in [materiale-classroom.md](materiale-classroom.md) prima di scrivere la nota, se Safari ha la cartella del corso aperta; altrimenti procedi e segnalalo nella risposta finale.
+
 ```bash
 python3 -I .claude/skills/data-science/scripts/estrai_materiale.py --indice Materiale
 ```

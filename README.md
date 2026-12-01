@@ -3,7 +3,7 @@
 Appunti del corso, scritti in [Obsidian](https://obsidian.md).
 Le immagini sono nella cartella `Allegati/`.
 
-Le dispense del corso sono nella cartella `Materiale/`.
+Le dispense del corso sono nella cartella `Materiale/` e le slide in `Materiale/Slide/`: sono la copia della cartella Drive della Classroom del corso.
 
 ## Studiare per lezioni o per argomenti
 
